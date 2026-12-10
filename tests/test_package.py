@@ -90,10 +90,10 @@ class PackageTests(unittest.TestCase):
         source = self.source_copy()
         subprocess.run(["git", "init", "--quiet"], cwd=source, check=True)
         candidates = [".env", ".env.local", "server.key", "certificate.pem", ".claude/settings.local.json"]
-        result = subprocess.run(["git", "check-ignore", "--stdin"], cwd=source,
-                                input="\n".join(candidates) + "\n", text=True,
+        result = subprocess.run(["git", "check-ignore", "--stdin", "-z"], cwd=source,
+                                input=("\0".join(candidates) + "\0").encode(),
                                 capture_output=True, check=True)
-        self.assertEqual(set(result.stdout.splitlines()), set(candidates))
+        self.assertEqual(set(result.stdout.decode().rstrip("\0").split("\0")), set(candidates))
 
     def test_project_install_for_both_agents(self):
         for agent, directory in (("codex", ".agents"), ("claude-code", ".claude")):
