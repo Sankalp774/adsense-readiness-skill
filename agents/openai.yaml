@@ -1,0 +1,4 @@
+interface:
+  display_name: "AdSense Readiness"
+  short_description: "Audit and implement AdSense readiness improvements"
+  default_prompt: "Use $adsense-readiness to audit this site, implement the applicable improvements, and verify readiness for AdSense review."
