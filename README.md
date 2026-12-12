@@ -1,5 +1,7 @@
 # AdSense Readiness
 
+![adsense-readiness-skill project poster](docs/artwork/project-poster.png)
+
 A reusable skill that helps coding agents audit a website, implement improvements, and verify readiness for Google AdSense review. It covers low-value content, original research, working tools, trust and privacy pages, consent, navigation, mobile usability, crawlability, and ad configuration.
 
 A skill is a folder of instructions your coding agent can read when you ask for this work. It does not need your Google password, API keys, or an `.env` file. Google makes the approval decision; this project cannot guarantee approval.
